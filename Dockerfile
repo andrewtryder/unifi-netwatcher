@@ -8,7 +8,8 @@ COPY app/web/static/tailwind.input.css ./app/web/static/tailwind.input.css
 COPY app/web/templates ./app/web/templates
 RUN npm run build:css
 
-FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim AS builder
+FROM python:3.15-slim-bookworm AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -19,10 +20,10 @@ COPY . /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-install-project
 
-FROM python:3.14-slim-bookworm
+FROM python:3.15-slim-bookworm
 WORKDIR /app
 
-RUN rm -rf /usr/local/lib/python3.14/site-packages/* /usr/local/bin/pip* \
+RUN rm -rf /usr/local/lib/python3.15/site-packages/* /usr/local/bin/pip* \
     && groupadd --gid 10001 app \
     && useradd --uid 10001 --gid app --shell /usr/sbin/nologin --create-home app \
     && mkdir -p /app/data /app/logs /tmp \
