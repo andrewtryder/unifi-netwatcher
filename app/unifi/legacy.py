@@ -18,6 +18,7 @@ from app.unifi.models import (
     UniFiPermissionError,
     UniFiResponseError,
     UniFiTimeoutError,
+    unifi_connection_failure_message,
 )
 
 logger = logging.getLogger(__name__)
@@ -260,6 +261,15 @@ class LegacyUniFiAdapter(UniFiAdapter):
                 f"Successfully connected to UniFi controller ({self.base_url}, site: {self.site})",
             )
         except UniFiError as exc:
-            return False, str(exc)
+            from app.unifi.status import sanitize_unifi_error
+
+            logger.warning("UniFi connection test failed: %s", sanitize_unifi_error(str(exc)))
+            return False, unifi_connection_failure_message(exc)
         except Exception as exc:
-            return False, f"Connection failed: {exc}"
+            from app.unifi.status import sanitize_unifi_error
+
+            logger.warning(
+                "Unexpected error during UniFi connection test: %s",
+                sanitize_unifi_error(f"{type(exc).__name__}: {exc}"),
+            )
+            return False, unifi_connection_failure_message(exc)

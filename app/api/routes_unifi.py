@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.db import get_db
 from app.unifi.factory import get_adapter_info, get_unifi_adapter
-from app.unifi.models import UniFiError
+from app.unifi.models import UniFiError, unifi_connection_failure_message
 from app.unifi.official import OfficialUniFiAdapter
 from app.unifi.status import get_unifi_connection_status, sanitize_unifi_error
 
@@ -48,7 +48,8 @@ def test_connection():
         except UniFiError as exc:
             # Typed UniFi errors during adapter creation/probing (e.g. 401/403 in auto mode)
             success = False
-            clean_message = sanitize_unifi_error(str(exc))
+            logger.warning("UniFi connection test failed: %s", sanitize_unifi_error(str(exc)))
+            clean_message = unifi_connection_failure_message(exc)
             _, adapter_name, caps = get_adapter_info()
             capabilities = {
                 "can_block": caps.can_block,
