@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.2](https://github.com/andrewtryder/unifi-netwatcher/compare/v0.5.1...v0.5.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **docker:** build frontend assets on the native build platform ([#85](https://github.com/andrewtryder/unifi-netwatcher/issues/85)) ([f9f5c15](https://github.com/andrewtryder/unifi-netwatcher/commit/f9f5c15e83c1e66158fd3b871655545ceb2486f8))
+* **docker:** run builder and runtime on Python 3.15 ([#86](https://github.com/andrewtryder/unifi-netwatcher/issues/86)) ([c3b1991](https://github.com/andrewtryder/unifi-netwatcher/commit/c3b19915542a65e347189f0ac3d9c581a2b47a97))
+* stop returning exception details from UniFi connection test ([#84](https://github.com/andrewtryder/unifi-netwatcher/issues/84)) ([3fe4e91](https://github.com/andrewtryder/unifi-netwatcher/commit/3fe4e913fb8658bd73089ee1489852820dbde727))
+
 ## [0.5.1](https://github.com/andrewtryder/unifi-netwatcher/compare/v0.5.0...v0.5.1) (2026-11-10)
 
 
