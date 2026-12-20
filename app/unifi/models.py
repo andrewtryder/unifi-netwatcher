@@ -244,3 +244,24 @@ class UniFiClientDevice(Mapping[str, Any]):
         if hasattr(self, key) and key != "raw_data":
             return True
         return key in self.raw_data
+
+
+def unifi_connection_failure_message(exc: BaseException) -> str:
+    """Map a failed connection-test exception to a fixed, user-safe message.
+
+    Only the exception type is used, so no exception text (which can include
+    controller responses, URLs, or tracebacks) reaches API clients.
+    """
+    if isinstance(exc, UniFiAuthError):
+        return "UniFi authentication failed: Invalid credentials or invalid API key"
+    if isinstance(exc, UniFiPermissionError):
+        return "UniFi access denied: insufficient permissions"
+    if isinstance(exc, UniFiConnectionError):
+        return "Cannot reach UniFi controller"
+    if isinstance(exc, UniFiTimeoutError):
+        return "Connection to UniFi controller timed out"
+    if isinstance(exc, UniFiResponseError):
+        return "UniFi controller returned an unexpected or error response"
+    if isinstance(exc, UniFiError):
+        return "UniFi connection test failed"
+    return "Connection failed: unexpected error during connection test"
